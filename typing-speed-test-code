@@ -1,0 +1,66 @@
+#include <stdio.h>
+#include <time.h>
+#include <string.h>
+#include <stdlib.h>
+
+int main() {
+    const char *paragraphs[] = {
+        "The quick brown fox jumps over the lazy dog.",
+        "Programming in C is both powerful and enjoyable when you understand the basics.",
+        "Success is not final, failure is not fatal; it is the courage to continue that counts.",
+        "Learning to type fast can improve your productivity and save a lot of time.",
+        "Discipline is the bridge between goals and accomplishment."
+    };
+
+    int totalParagraphs = sizeof(paragraphs) / sizeof(paragraphs[0]);
+
+    srand(time(NULL));
+    int randomIndex = rand() % totalParagraphs;
+    const char *givenText = paragraphs[randomIndex];
+
+    char typedText[500];
+    clock_t start, end;
+    double time_taken;
+    int correctChars = 0;
+
+    printf("----- Typing Speed Test -----\n\n");
+    printf("Type the following paragraph as fast as you can:\n\n");
+    printf("\"%s\"\n\n", givenText);
+    printf("Press ENTER when you are ready to start...\n");
+    getchar();  // press ENTER
+
+    printf("\nStart typing now:\n");
+
+    start = clock();
+    fgets(typedText, sizeof(typedText), stdin);
+    end = clock();
+
+    typedText[strcspn(typedText, "\n")] = '\0';
+
+    time_taken = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+    int typedLen = strlen(typedText);
+    int givenLen = strlen(givenText);
+    int minLen = (typedLen < givenLen) ? typedLen : givenLen;
+    correctChars = 0;
+
+    for (int i = 0; i < minLen; i++) {
+        if (typedText[i] == givenText[i]) {
+            correctChars++;
+        }
+    }
+
+    double words = typedLen / 5.0;
+    double wpm = (words / time_taken) * 60;
+
+    double accuracy = ((double)correctChars / givenLen) * 100;
+
+    printf("\n----- Results -----\n");
+    printf("Time Taken: %.2f seconds\n", time_taken);
+    printf("Typing Speed: %.2f words per minute (WPM)\n", wpm);
+    printf("Accuracy: %.2f%%\n", accuracy);
+
+    printf("\nThank you for playing the Typing Speed Test!\n");
+
+    return 0;
+}
